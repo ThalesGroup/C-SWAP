@@ -1,0 +1,7 @@
+.venv
+src/cswap.egg-info
+data/*
+**__pycache__/**
+*.pyc
+*.pyo
+.python-version

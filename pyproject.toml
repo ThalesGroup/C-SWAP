@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cswap"
+version = "0.0.0"
+description = "C-SWAP pruning library for compression pre-trained NNs"
+authors = [
+  { name = "Baptiste Bauvin", email = "baptiste.bauvin@thalesgroup.com" }
+]
+readme = "README.md"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+  "numpy == 1.26.4",
+  "torch == 2.6.0",
+  "scipy == 1.15.3",
+  "torchvision == 0.21.0",
+  "torch_pruning == 1.5.2", 
+  "tqdm == 4.66.3", 
+  "timm", 
+]
+
+[project.optional-dependencies]
+
+[tool.setuptools.packages.find]
+where = ["src"]

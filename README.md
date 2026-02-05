@@ -1,44 +1,61 @@
-# Thales Open Source Template Project
+# C-SWAP: Explainability-Aware Structured Pruning for Efficient Neural Network Compression
 
-Template for creating a new project in the [Thales GitHub organization](https://github.com/ThalesGroup).
+This project implements C-SWAP, a method for compressing neural networks relying on causal analysis. It’s based on our work [published at BMVC25](https://bmva-archive.org.uk/bmvc/2025/assets/papers/Paper_850/paper.pdf)].
 
-Each Thales OSS project repository **MUST** contain the following files at the root:
+## Overview
 
-- a `LICENSE` which has been chosen in accordance with legal department depending on your needs
+C-SWAP leverages a causal analysis of neurons to identify and remove irrelevant sub-structures.  The process involves masking individual neurons and assessing their impact on performance using a specified metric and statistical testing.  Neurons deemed ‘Neutral’ or ‘Detrimental’ are automatically pruned, and the analysis continues until no significant effect is detected or a deleterious effect is identified. 
 
-- a `README.md` outlining the project goals, sponsoring sig, and community contact information, [GitHub tips about README.md](https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/about-readmes)
+This project utilizes the `torch_pruning` (DepGraph) library to streamline the structural pruning process. We focus on image classification applications, with segmentation available upon request.
 
-- a `CONTRIBUTING.md` outlining how to contribute to the project, how to submit a pull request and an issue
+## Dependancies
 
-- a `SECURITY.md` outlining how the security concerns are handled, [GitHub tips about SECURITY.md](https://docs.github.com/en/github/managing-security-vulnerabilities/adding-a-security-policy-to-your-repository)
+* **Python 3.10**
+* numpy 1.26.4,
+* torch  2.3.0,
+* scipy  1.15.3,
+* torchvision  0.18.0,
+* torch_pruning  1.5.2", 
+* tqdm  4.65.0", 
+* timm,
 
-Below is an example of the common structure and information expected in a README.
+> Note: Cuda contains proprietary modules and is itslef a dependancy of torch
 
-**Please keep this structure as is and only fill the content for each section according to your project.**
+## Project Structure
 
-If you need assistance or have question, please contact oss@thalesgroup.com
+*   `src/pruner.py`: Contains the core pruning logic.
+*   `src/scorers/`: Houses the metric used to quantify neuron impact.
+*   `src/efficient_computers/`: Defines classes for accelerated analysis through pre-computation.
+*   `src/data/`:  Contains data filtering classes.
 
-## Get started
+## Getting Started
 
-XXX project purpose it to ...
 
-**Please also add the description into the About section (Description field)**
+1.  Clone this repository:
 
-## Documentation
+    ```bash
+    git clone https://github.com/ThalesGroup/C-SWAP
+    cd c-swap
+    ```
 
-Documentation is available at [xxx/docs](https://xxx/docs/).
 
-You can use [GitHub pages](https://guides.github.com/features/pages/) to create your documentation.
+2.  Install Dependencies:
 
-See an example here : https://github.com/ThalesGroup/ThalesGroup.github.io
+    ```bash
+    pip install -e .
+    ```
 
-**Please also add the documentation URL into the About section (Website field)**
+3.  Run the CIFAR-10 Demo:
 
-## Contributing
+    ```bash
+    python examples/demo_cifar10.py
+    ```
 
-If you are interested in contributing to the XXX project, start by reading the [Contributing guide](/CONTRIBUTING.md).
+## Running on ImageNet-10
+
+We provide a `demo_mobilenet.py` script demonstrating how to load the ImageNet dataset and run experiments with the models we tested on ImageNet for our paper, for licensing reasons we cannot provide the pre-trained networks and the imagenet dataset in the repository.
+
 
 ## License
 
-The chosen license in accordance with legal department must be defined into an explicit [LICENSE](https://github.com/ThalesGroup/template-project/blob/master/LICENSE) file at the root of the repository
-You can also link this file in this README section.
+This project is licensed under the Non Production License – see the [LICENSE](LICENSE) file for details.
