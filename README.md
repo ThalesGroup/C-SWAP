@@ -1,6 +1,6 @@
 # C-SWAP: Explainability-Aware Structured Pruning for Efficient Neural Network Compression
 
-This project implements C-SWAP, a method for compressing neural networks relying on causal analysis. It’s based on our work [published at BMVC25](https://bmva-archive.org.uk/bmvc/2025/assets/papers/Paper_850/paper.pdf)].
+This project implements C-SWAP, a method for compressing neural networks relying on causal analysis. It’s based on our work [published at BMVC25](https://bmva-archive.org.uk/bmvc/2025/assets/papers/Paper_850/paper.pdf).
 
 ## Overview
 
